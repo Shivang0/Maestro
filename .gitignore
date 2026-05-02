@@ -1,0 +1,23 @@
+.env
+.env.*
+!.env.example
+.DS_Store
+build/
+DerivedData/
+Maestro.xcodeproj/
+*.xcuserstate
+*.xcuserdatad/
+*.xcworkspace/xcuserdata/
+
+# AI assistant context — never commit
+CLAUDE.md
+claude.md
+AGENTS.md
+.claude/
+.cursor/
+
+# Per-user runtime data (synthesized canons, audit log, persona)
+~/CanonBrain/
+
+# Crash reports
+*.ips

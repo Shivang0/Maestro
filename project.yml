@@ -1,0 +1,53 @@
+name: Maestro
+options:
+  bundleIdPrefix: ai.maestro
+  deploymentTarget:
+    macOS: "14.0"
+  createIntermediateGroups: true
+
+settings:
+  base:
+    SWIFT_VERSION: "5.9"
+    MARKETING_VERSION: "0.1"
+    CURRENT_PROJECT_VERSION: "1"
+    DEVELOPMENT_TEAM: ""
+    CODE_SIGN_STYLE: Automatic
+    CODE_SIGN_IDENTITY: "-"
+    ENABLE_HARDENED_RUNTIME: YES
+    GENERATE_INFOPLIST_FILE: NO
+
+targets:
+  Maestro:
+    type: application
+    platform: macOS
+    sources:
+      - path: Maestro
+    resources:
+      - path: Resources
+    info:
+      path: Maestro/Info.plist
+      properties:
+        CFBundleName: Maestro
+        CFBundleDisplayName: Maestro
+        CFBundleIdentifier: ai.maestro.app
+        CFBundleShortVersionString: "0.1"
+        CFBundleVersion: "1"
+        LSUIElement: true
+        LSMinimumSystemVersion: "14.0"
+        NSHighResolutionCapable: true
+        NSCameraUsageDescription: Maestro does not use the camera.
+        NSMicrophoneUsageDescription: Maestro does not use the microphone.
+        NSAppleEventsUsageDescription: Maestro reads the active browser URL to detect moments of decision (Amazon product pages, Gmail compose, Calendar event create).
+        NSScreenCaptureDescription: Maestro reads small regions of your screen via OCR to detect moments of decision. No screenshots leave your Mac.
+    entitlements:
+      path: Maestro/Maestro.entitlements
+      properties:
+        com.apple.security.app-sandbox: false
+        com.apple.security.automation.apple-events: true
+        com.apple.security.network.client: true
+        com.apple.security.files.user-selected.read-write: true
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: ai.maestro.app
+        ENABLE_APP_SANDBOX: NO
+        SWIFT_OBJC_BRIDGING_HEADER: ""
